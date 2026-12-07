@@ -229,7 +229,7 @@ export const WritingSection: React.FC<WritingSectionProps> = ({
               )}
 
               {/* Clean Editorial Cards Grid */}
-              <div className={`grid grid-cols-1 md:grid-cols-2 gap-6 ${filteredArticles.length >= 3 ? 'lg:grid-cols-3' : ''}`}>
+              <div className={`grid grid-cols-1 md:grid-cols-2 gap-6 ${filteredArticles.length === 3 || filteredArticles.length >= 5 ? 'lg:grid-cols-3' : ''}`}>
                 {filteredArticles.map((article) => {
                   const isCulture = article.tags.includes('Culture') || article.type === 'review';
 
