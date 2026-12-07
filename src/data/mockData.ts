@@ -744,6 +744,33 @@ export const GALLERY: GalleryItem[] = [
     imageUrl: '/images/gal-9-audience.jpg',
     date: '2026',
     location: 'Nairobi, Kenya'
+  },
+  {
+    id: 'g10',
+    title: 'Taste My Skin Show — On the Mic',
+    caption: 'Faith Wanja delivering a spoken word performance during the Taste My Skin show.',
+    category: 'Performance',
+    imageUrl: '/assets/aistudio/taste_my_skin_show1_beae09f4.jpeg',
+    date: '2026',
+    location: 'Nairobi, Kenya'
+  },
+  {
+    id: 'g11',
+    title: 'Taste My Skin Show — With Fellow Artists',
+    caption: 'Smiling alongside fellow creatives and guests in front of the Taste My Skin show backdrop.',
+    category: 'Collaboration',
+    imageUrl: '/assets/aistudio/taste_my_skin_show_53fe642a.jpeg',
+    date: '2026',
+    location: 'Nairobi, Kenya'
+  },
+  {
+    id: 'g12',
+    title: 'Taste My Skin Show — Cast & Collaborators',
+    caption: 'Faith Wanja with fellow poets and performers at the Taste My Skin show.',
+    category: 'Collaboration',
+    imageUrl: '/assets/aistudio/taste_my_skin_show2_b6a00804.jpeg',
+    date: '2026',
+    location: 'Nairobi, Kenya'
   }
 ];
 
