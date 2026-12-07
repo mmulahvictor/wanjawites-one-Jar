@@ -467,6 +467,7 @@ export const ARTICLES: Article[] = [
       'Looking back, I think this was one of the most important things I did for myself this year. I wasn\'t just preparing for one competition; I was becoming more comfortable with the person I was becoming on stage.',
       '## Once Again, On The Competitive Stage',
       'And then December arrived. On the 1st of December, I went up on stage again for Poets You Should Know Women\'s Slam 2026. I stood among eleven other contestants, each of us bringing our own words, stories, and interpretations of what it means to hold a voice as a woman, as we tried our luck with this year\'s crown. I had worked too hard not to want it.',
+      '![Faith Wanja performing at the microphone during the Poets You Should Know Women’s Slam 2026 at Alliance Française Nairobi](/assets/aistudio/Women_Slam_dfb8c72c.jpeg)',
       'For this competition, I performed three pieces: War, BBL, and Tea. Interestingly, they were three very different explorations of the world around me.',
       'War was written from the perspective of an adult reflecting on the violence they experienced as a child during Kenya\'s 2007 post-election period. It was an exploration of the memories we carry long after the violence subsides and a reminder that, as we approach another election year, we must not become so consumed by the promise of moving forward that we forget what brought us here. Some histories deserve to be remembered, not to keep us trapped in the past, but to remind us of what must never happen again.',
       `> “The scars I carry are a remembrance of the war I keep fighting 
@@ -475,6 +476,7 @@ Another 7 is coming next year, 5 years after the last 2
 The memories of 2007 are calling from a distant past
 For us to congregate around the fire of tribalism
 And warm ourselves with its flames.”`,
+      '![Reaching out to the room mid-set at Alliance Française Nairobi](/assets/aistudio/Women_Slam1_42f1a162.jpeg)|![Delivering a visceral stanza on stage during the PYSK Women’s Slam 2026](/assets/aistudio/Women_Slam2_7d3ae49a.jpeg)',
       'BBL took a different direction. Borrowing from the culture of body perfection that dominates social media, I explored the pressures women today face to conform to increasingly unrealistic beauty standards. It was a commentary on the bodies we are taught to desire, the insecurities we are encouraged to nurture, and the lengths to which women are sometimes pushed to meet standards that keep changing. I wanted to interrogate the internet\'s influence on how women see themselves and each other.',
       `> “..So they edit na BBL ndio editing tool for fools
 And a fool I am agreeing with them that nikiongeza
@@ -489,10 +491,12 @@ I see it as an invasive green carpet, its beauty covering the wounds of my famil
       'I left that stage having shared about political histories, the relationship with our bodies and the histories that shape where we come from.',
       '## Then Came The Results',
       'When the results were announced, a little light honestly left my face. We had all walked onto that stage hoping to win. I was no exception. And when I learnt that I had come second, just 0.6 points away from the crown, I couldn\'t immediately find the words to celebrate. Coming that close only to miss the crown was a little disappointing. Especially when I thought about the year behind me. The sleepless nights, the preparation, the learning, the deliberate effort to become a better performer. I wanted the win, and I won\'t pretend otherwise.',
+      '![On stage with fellow top finalists at the Poets You Should Know Women’s Slam 2026](/assets/aistudio/Women_Slam3_13406ce0.jpeg)',
       'But after sitting with the result, I began to appreciate something else. In January, I was eliminated in the first round and left questioning whether I ever wanted to compete again. In December, I came within 0.6 points of winning. That is not a small distance travelled. I think the competition gave me the gratification I deserved. I got to recognise that I took an experience that embarrassed me and used it to become better.',
       '## I Worked Hard, And I Proved It',
       'Although I didn\'t take the crown, I am incredibly proud of the poet who showed up to compete for it. I think about the girl who walked off the stage in January, embarrassed and convinced she never wanted to compete again. I wish I could tell her she would find her way back, put in the work, and one day come within 0.6 points of the crown.',
-      'I don\'t know what next year holds for me competitively, but I know I have given myself something to build on.'
+      'I don\'t know what next year holds for me competitively, but I know I have given myself something to build on.',
+      '![Celebrating the night with fellow finalists after the competition](/assets/aistudio/Women_Slam4_6bebb16d.jpeg)'
     ],
     tags: ['Personal', 'PYSK Women\'s Slam', 'Spoken Word', 'Resilience'],
     relatedPoemSlug: 'war'
@@ -528,6 +532,7 @@ I see it as an invasive green carpet, its beauty covering the wounds of my famil
       'I remember looking at myself in the mirror that morning, almost in awe of how resiliently I had worked towards this day. There was something about seeing the person who had imagined this show finally getting ready to stage it.',
       'I arrived at Suave about three hours before the show. Setup began around 5:30 PM, and my team started arriving around the same time. Seeing them walk into the room, one after another, filled my heart with an inexplicable sense of ease. With them there, I knew I was going to make it through the night.',
       'The show began at around 7:30 PM, with Kikete FM holding the space as our MC. He would go on to introduce me after every movement, engaging the audience and keeping the room alive through the interludes. As I had mentioned earlier, I had prepared 15 poems for the night, divided equally across three movements.',
+      '![Faith Wanja performing alongside Ben Abantu Mukabwa on acoustic guitar during Are You Home?](/assets/aistudio/Are_you_mome1_a6109a11.jpeg)|![Performing in crimson on the Suave Kitchen and Social Club stage](/assets/aistudio/Are_you_home_1e044f01.jpeg)',
       'I\'ll leave the review of the poetry to someone who was in the audience. But as the poet, I can confidently say that I felt at home sharing those pieces with the room. I particularly loved two poems from the show: My Future Husband and Darling Dear.',
       'From what I hear, My Future Husband carried the night. But Darling Dear holds a special place in my heart. It carries so much rawness and touches the very core of the grief I had to confront to write it. There is something deeply personal about sharing a piece that required you to revisit parts of yourself you might otherwise have left untouched.',
       'The show ended at around 10:00 PM. After seeing people off, thanking everyone and sorting out a few payments, I sat right outside the restaurant to digest the night. I had never felt such pride before.',
@@ -545,6 +550,7 @@ I see it as an invasive green carpet, its beauty covering the wounds of my famil
       'But beyond the production lessons, I think I achieved what I had set out to do.',
       'My biggest goal was to share my poetry in a way that allowed people to find themselves in it. And that, I believe, we did.',
       'My audience found a home in my poetry, while my poems camped in their hearts.',
+      '![Are You Home? live recital with traditional acoustic accompaniment — Photo credits: Lusis](/assets/aistudio/Are_You_Home_Show__Photo_credits_Lusis__3e26f2b2.jpeg)',
       'Perhaps that is what I had been searching for all along. Not just a room to perform in, but a space where people could recognise pieces of themselves in the stories I had written.',
       'We found a home. A jar was filled. I can\'t wait for the next one.'
     ],

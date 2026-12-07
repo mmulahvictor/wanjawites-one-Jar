@@ -126,7 +126,7 @@ export const WritingSection: React.FC<WritingSectionProps> = ({
                 </h1>
               </div>
 
-              {/* Render content blocks with support for ## subheads, > blockquotes, and inline links */}
+              {/* Render content blocks with support for ## subheads, > blockquotes, images, and inline links */}
               <div className="space-y-6 text-[#3A1208]/90 font-sans text-base sm:text-lg leading-[1.85]">
                 {selectedArticle.content.map((block, idx) => {
                   if (block.startsWith('## ')) {
@@ -142,6 +142,53 @@ export const WritingSection: React.FC<WritingSectionProps> = ({
                         {block.slice(2)}
                       </blockquote>
                     );
+                  }
+                  if (block.startsWith('![')) {
+                    const imageMatches = block
+                      .split('|')
+                      .map((segment) => segment.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/))
+                      .filter((m): m is RegExpMatchArray => Boolean(m));
+
+                    if (imageMatches.length > 1) {
+                      return (
+                        <div key={idx} className="my-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          {imageMatches.map((m, imgIdx) => (
+                            <figure key={imgIdx} className="space-y-2">
+                              <img
+                                src={m[2]}
+                                alt={m[1]}
+                                loading="lazy"
+                                className="w-full h-auto rounded-2xl border border-[#FFD9E6] object-cover"
+                              />
+                              {m[1] && (
+                                <figcaption className="text-xs text-[#3A1208]/65 italic leading-snug">
+                                  {m[1]}
+                                </figcaption>
+                              )}
+                            </figure>
+                          ))}
+                        </div>
+                      );
+                    }
+
+                    if (imageMatches.length === 1) {
+                      const [, alt, src] = imageMatches[0];
+                      return (
+                        <figure key={idx} className="my-8 space-y-2.5">
+                          <img
+                            src={src}
+                            alt={alt}
+                            loading="lazy"
+                            className="w-auto max-w-full max-h-[620px] mx-auto rounded-2xl border border-[#FFD9E6] object-contain"
+                          />
+                          {alt && (
+                            <figcaption className="text-xs text-[#3A1208]/65 italic leading-snug text-center max-w-xl mx-auto">
+                              {alt}
+                            </figcaption>
+                          )}
+                        </figure>
+                      );
+                    }
                   }
                   const parts = block.split(/(\[[^\]]+\]\([^)]+\))/g);
                   return (
