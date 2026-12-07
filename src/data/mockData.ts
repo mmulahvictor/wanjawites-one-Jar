@@ -445,6 +445,59 @@ export const VIDEOS: VideoItem[] = [
 
 export const ARTICLES: Article[] = [
   {
+    id: 'j-06-away-from-the-crown',
+    type: 'blog',
+    title: '0.6 Away From The Crown: Poets You Should Know Women’s Slam 2026',
+    slug: '0-6-away-from-the-crown-pysk-womens-slam-2026',
+    date: 'December 2026',
+    readTime: '7 min read',
+    excerpt: 'I slammed this December again, after swearing in January that I would never put myself through it again. And somehow, I walked away as the second-best poet in the Poets You Should Know Women\'s Slam 2026.',
+    content: [
+      'I don\'t know how to begin this blog, so let me start with the bluntest thing I can say: I slammed this December again, after swearing in January that I would never put myself through it again. And somehow, I walked away as the second-best poet in the Poets You Should Know Women\'s Slam 2026. Funny how life works.',
+      'I have always loved the stage. God, I love being on it! There is something about standing on stage that I find difficult to explain.',
+      '> Loving The Stage And Loving The Process Of Competing On It Are Two Entirely Different Things.',
+      'In January, I competed at the Poetry Slam Africa Grand Slam and was eliminated in the first round. I wish I could say I took it gracefully, but I didn\'t. I was embarrassed. I emotionally crashed, and the thought of putting myself through another competition felt almost unbearable. For a while, I genuinely wanted nothing to do with competitive stages and performing entirely.',
+      'But something about that experience stayed with me. Maybe it was the discomfort of knowing I wanted more for myself as a performer or the realization that I hadn\'t quite exhausted what I could become on that stage. Whatever it was, I eventually decided that if I was going to return to slam, I needed to approach it differently.',
+      '## The Learning Curve Began!',
+      'I began what would become an entire year of preparation. I became a student of the craft in ways I hadn\'t before. I sought out conversations with people who had been in the game longer than I had, listened to their experiences, and tried to understand what competitions actually demanded of a poet.',
+      'I followed slam competitions across the continent and beyond, paying attention to how poets approached the stage, how they constructed their performances, and what made certain pieces particularly compelling in a competitive setting.',
+      'One of my biggest learning experiences was following Poetry Africa\'s latest festival. I paid particular attention to its national competition and the World Slam Poetry Championships held in Durban. Watching these competitions gave me a different appreciation of what was possible with spoken word. It influenced how I thought about my writing, my delivery, my stage presence, and ultimately, how I wanted to show up when my turn came.',
+      'Beyond studying other performers, I knew I had to keep working on my own pen. I read a lot. I wrote. I kept revisiting my relationship with language and the kinds of stories I wanted to tell. I also understood that becoming a poet wasn\'t going to happen by sitting in my room writing competitive pieces alone.',
+      'I needed to perform. So I did my own show. ([Read about it here.](/writing/one-poet-15-poems-and-a-room-full-of-people)) I participated in other poetry events, accepted invitations to feature, and kept finding opportunities to get on stage. Every performance became an opportunity to understand myself better as a performer. I was building my confidence, strengthening my stage presence, and learning how to hold a room.',
+      'Looking back, I think this was one of the most important things I did for myself this year. I wasn\'t just preparing for one competition; I was becoming more comfortable with the person I was becoming on stage.',
+      '## Once Again, On The Competitive Stage',
+      'And then December arrived. On the 1st of December, I went up on stage again for Poets You Should Know Women\'s Slam 2026. I stood among eleven other contestants, each of us bringing our own words, stories, and interpretations of what it means to hold a voice as a woman, as we tried our luck with this year\'s crown. I had worked too hard not to want it.',
+      'For this competition, I performed three pieces: War, BBL, and Tea. Interestingly, they were three very different explorations of the world around me.',
+      'War was written from the perspective of an adult reflecting on the violence they experienced as a child during Kenya\'s 2007 post-election period. It was an exploration of the memories we carry long after the violence subsides and a reminder that, as we approach another election year, we must not become so consumed by the promise of moving forward that we forget what brought us here. Some histories deserve to be remembered, not to keep us trapped in the past, but to remind us of what must never happen again.',
+      `> “The scars I carry are a remembrance of the war I keep fighting 
+To forget the violence I survived.
+Another 7 is coming next year, 5 years after the last 2
+The memories of 2007 are calling from a distant past
+For us to congregate around the fire of tribalism
+And warm ourselves with its flames.”`,
+      'BBL took a different direction. Borrowing from the culture of body perfection that dominates social media, I explored the pressures women today face to conform to increasingly unrealistic beauty standards. It was a commentary on the bodies we are taught to desire, the insecurities we are encouraged to nurture, and the lengths to which women are sometimes pushed to meet standards that keep changing. I wanted to interrogate the internet\'s influence on how women see themselves and each other.',
+      `> “..So they edit na BBL ndio editing tool for fools
+And a fool I am agreeing with them that nikiongeza
+I’ll become the full I am
+A goddess body, better than the one God bodied.”`,
+      'Then there was Tea, the most personal of the three. I took the opportunity to tell a truth about the place I come from. Limuru is often celebrated for its beautiful landscapes, rolling tea plantations and picturesque greenery. But beneath what many people call beauty lies a history my family knows differently. Through this poem, I explored our family\'s history of dispossession and the trauma carried across generations. It was an opportunity to challenge the romanticised telling of a place whose beauty has, for some of us, come at a deeply personal cost.',
+      `> “My friends ask to take a road trip to Limuru
+They don’t understand it’s a road cutting through pain I have tried to bury
+Alongside my grandmother’s body
+They say they like the smell of tea
+I see it as an invasive green carpet, its beauty covering the wounds of my family.”`,
+      'I left that stage having shared about political histories, the relationship with our bodies and the histories that shape where we come from.',
+      '## Then Came The Results',
+      'When the results were announced, a little light honestly left my face. We had all walked onto that stage hoping to win. I was no exception. And when I learnt that I had come second, just 0.6 points away from the crown, I couldn\'t immediately find the words to celebrate. Coming that close only to miss the crown was a little disappointing. Especially when I thought about the year behind me. The sleepless nights, the preparation, the learning, the deliberate effort to become a better performer. I wanted the win, and I won\'t pretend otherwise.',
+      'But after sitting with the result, I began to appreciate something else. In January, I was eliminated in the first round and left questioning whether I ever wanted to compete again. In December, I came within 0.6 points of winning. That is not a small distance travelled. I think the competition gave me the gratification I deserved. I got to recognise that I took an experience that embarrassed me and used it to become better.',
+      '## I Worked Hard, And I Proved It',
+      'Although I didn\'t take the crown, I am incredibly proud of the poet who showed up to compete for it. I think about the girl who walked off the stage in January, embarrassed and convinced she never wanted to compete again. I wish I could tell her she would find her way back, put in the work, and one day come within 0.6 points of the crown.',
+      'I don\'t know what next year holds for me competitively, but I know I have given myself something to build on.'
+    ],
+    tags: ['Personal', 'PYSK Women\'s Slam', 'Spoken Word', 'Resilience'],
+    relatedPoemSlug: 'war'
+  },
+  {
     id: 'j-one-poet-15-poems',
     type: 'blog',
     title: '1 Poet, 15 Poems, and a Room Full of People',
@@ -497,92 +550,6 @@ export const ARTICLES: Article[] = [
     ],
     tags: ['Personal', 'Are You Home?', 'One-Jar Poetry', 'Live Show'],
     relatedPoemSlug: 'find-a-woman'
-  },
-  {
-    id: 'j-took-my-l',
-    type: 'blog',
-    title: 'I Took My L, not So Proudly: Poetry Slam Africa Grand Slam 2026',
-    slug: 'i-took-my-l-not-so-proudly',
-    date: '2026',
-    readTime: '7 min read',
-    excerpt: 'Of all the things that could break me, I never thought that my passion would be one of them.',
-    content: [
-      '> “If things don’t go your way, I hope you won’t take it personally.”',
-      'A friend of mine had said to me.',
-      'Of all the things that could break me, I never thought that my passion would be one of them. Never in my wildest dreams did I think that something that has carried me through so many storms would render me strengthless for an entire week.',
-      'As I reflect on those words today, I lack proper grounds to express the embarrassment I felt in front of hundreds of people earlier this year.',
-      'How did I get there? You may be wondering. I was among the 11 poets on Poetry Slam Africa’s Grand Slam Stage 2026. It had taken me a year of elimination rounds, lessons, countless drafts and thorough preparation to be there. I dedicated my entire 2025 to this. God, I did.',
-      'I showed up equipped with 3 poems, House, Envy, and BBL, which I had prepared to perform in that order. I had shared the poems with my best friend, and she had approved of the order. I feel it would be right for me to mention at this point that at least 12 of my friends had confirmed their presence for the competition. Something about this gave me the urgent need to prove and outperform myself on this particular stage.',
-      'I felt obligated to impress my friends more than I needed to impress the judges, ironic, because judges were the ones I needed to give a show to. My friends had travelled from as far as Kitale and Mombasa! There was no way I was going to waste their money, energy and time by giving a poor show.',
-      'It’s safe to say the devil had placed a multi-bet on me that night. It started well. All 11 poets were introduced to the audience, and the struggle and petition for the 67th champion crown began. I don’t fully remember the number of poets that went before me, but I recall listening to Ogoti’s performance from beginning to end. Soon enough, I was called to the stage. As I walked to that mic, my prayers must have failed me because I felt my spirit detach from that stage. Instead of following my previously agreed order, I decided to perform ‘Envy’ first. Wrong move!',
-      'I scanned the audience for my best friend’s face, and I could read the disappointment on her face. Somewhere along my performance, I lost my momentum. But I am not the kind to abandon projects halfway, I completed the piece and left the stage.',
-      'This performance earned me a 6.5 and an early elimination from the competition. I remember begging the stage to cave in and bury me. It didn’t oblige. There, I stood, with my nakedness exposed under the proper lighting of that stage. My own words, my own poetry, my own vulnerability had turned against me. The embarrassment I felt at that moment still feels tattooed on my face.',
-      'Rushing to hide in the changing room, I tried to recollect myself. My fear of being a disappointment was a lived reality. I wailed at this realisation. I looked at the woman staring back at me in the mirror, crumpled to her knees, and right there, something inside her died, and she buried it in that changing room.',
-      'As if the gods spoke to them, my friends came to dig out the fresh grave. They hugged me, pouring reassurance into my broken dream.',
-      '> “You are still a good poet. And we love you. You are still a slammer to us.”',
-      'Truth is, they were right. Another truth is, I didn’t feel like it. And I allowed the two to coexist in that moment.',
-      'The elimination sent me into a mourning period that reminded me of everything and everyone I have lost before. I remember drinking my sorrows away for the rest of the poetry festival. I remember crying myself to sleep. I remember waking up to cry. I remember calling my friends to hold my crumbling heart. I remember going home to my mother to cry. I remember trying not to cry when my brothers and sister called to reassure me that I was still their talented little sister. I remember putting up a post after that, claiming I would rest my pen. Soon after, I travelled to Kitale in search of some peace. The pain was weighing too heavily on my soul.',
-      'When I think about it, it was a bittersweet night. I got to see my friends and acquaintances take the stage bravely. I saw a common love among us, for art, for poetry, for the stage, for the culture. I was genuinely happy for Timelines. He fought to take that title. However, ignoring the ache I felt would be an injustice to the little dreamer in me that dared to be on that stage with him.',
-      'My mental state was shaken by that competition. My emotional foundation cracked, I won’t lie. My love for the stage was tested to the core. But I am born of resilience, and my mother has warned me of being a quitter. Writing this is a testament that I took my L, not so proudly, but I will live to try another day.'
-    ],
-    tags: ['Personal', 'Poetry Slam Africa', 'Stage', 'Resilience']
-  },
-  {
-    id: 'j-beyond-the-borders',
-    type: 'blog',
-    title: 'Beyond The Borders: The Power of Poetic Exchange in Africa',
-    slug: 'beyond-the-borders',
-    date: '2026',
-    readTime: '8 min read',
-    excerpt: 'What happens when poets cross borders carrying not just poems, but also their histories, languages, and lived experiences?',
-    content: [
-      'What happens when poets cross borders carrying not just poems, but also their histories, performance styles, languages, and lived experiences? Across Africa, poetry is increasingly becoming a bridge for cultural exchange, artistic growth, and community building. Through inter-country and inter-continental collaborations, poets are trading more than metaphors; they are exchanging knowledge, skills, creative practices, and new ways of understanding both poetry and the world around them.',
-      'Over the past several months, the continent has witnessed poets travelling beyond their home countries to share their craft with new audiences. These movements may seem simple on the surface, but they quietly contribute to shaping a stronger and more connected African poetry ecosystem.',
-      'In March, Kenya’s seasoned poet Gufy, the 43rd Poetry Slam Africa Grand Slam Champion, travelled to South Sudan for an Open Mic feature and workshop session. Simultaneously, South Africa’s World Poetry Slam Champion 2022, Xabiso Vili, arrived in Kenya in May to share his world-renowned stagecraft. These exchanges raise an important question: what happens to the African poetry scene when poets intentionally move across borders to teach, perform, and learn from one another?',
-      '## When Poets Trade Knowledge, We Expand How We View the World',
-      'Every region carries its own relationship with poetry. Some communities use it as a tool for activism, others for preservation of language, healing, education, spirituality, or entertainment. Even performance styles differ across borders, from pacing and vocal projection to audience interaction and storytelling techniques.',
-      'When poets encounter these differences firsthand, they begin to understand that there is no singular way to perform or experience poetry. Cross-country collaborations expose artists to new artistic possibilities, broadening how they think about language, stagecraft, and creative identity. In many ways, these exchanges allow poets to see the world through another artist’s cultural lens.',
-      '## To Be a King or Queen Away from Your Kingdom',
-      'There is something deeply humbling about performing away from familiar territory. Many creatives grow comfortable within audiences that already understand their references, humour, delivery style, and cultural context. But stepping onto unfamiliar stages tests the true elasticity of one’s craft.',
-      'This in turn helps to answer these questions: Can your poetry travel? Can your storytelling resonate beyond your immediate environment? Can your stage presence survive outside your comfort zone?',
-      'Cross-border features challenge poets to sharpen their craft in ways local spaces sometimes cannot. They force artists to adapt, evolve, and discover new dimensions of their artistry.',
-      '## We Thrive When We Build Cohesive Communities',
-      'One of the most beautiful things about these collaborations is how they create moments of collective excellence rather than competition.',
-      'If you want to see the power of cohesive communities, look at the lineup in Nairobi last weekend. Xabiso Vili (World Poetry Slam Champion 2022), Slim Shaka (65th PSA Grand Slam Champion), Dominion (66th PSA Champion), Timelines (67th PSA Grand Slam Champion), One-Jar Poetry (PSA Grand Slam 2026 qualifier), and Hum Bubah shared a single stage.',
-      'This wasn’t just a show; it was a gathering of lineages. It proved that the African poetry scene thrives through the power of champions who are willing to share their crowns.',
-      'Moments like these matter because they allow audiences and emerging poets to witness greatness collectively. They remind the community that African poetry is not isolated within nations; it is interconnected, evolving, and deeply collaborative.',
-      '## Seasoned Poets, Workshops, and Emerging Voices',
-      'Beyond performances, workshops remain one of the most important outcomes of these artistic exchanges. They create spaces where experienced poets can openly share the lessons, failures, and discoveries that shaped their journeys.',
-      'Xabiso Vili’s workshop, in particular, stood out for me as a memorable learning experience. Rather than presenting a rigid formula for success, he encouraged poets to discover what works uniquely for them. He challenged artists not to create from fear, but from experimentation and authenticity.',
-      '> “Create your own niche and invite people to it.”',
-      'That statement alone reminded us that poetry thrives when poets stop trying to imitate existing models and begin building spaces shaped by their own identities and interests.',
-      'At the end of the workshop, I carried one question close,',
-      '> “What do you do with your poetry after the stage?”',
-      'It was a challenge directed at every poet in the room. Too often, poetry is confined to open mics and competitions, yet the craft has the potential to exist far beyond traditional stages. Poetry can live in classrooms, corporate spaces, podcasts, film, therapy spaces, archives, digital campaigns, museums, and community organising work.',
-      'When poets begin blending their craft with other industries and passions, they introduce poetry to audiences who may have never considered themselves poetry consumers. In doing so, the art form expands its reach and relevance.',
-      'Having attended Xabiso Vili’s workshop in Nairobi, Kenya and watched highlights from Gufy’s sessions in South Sudan, I couldn’t help but wonder,',
-      '> Are emerging poets truly investing in learning more about the craft they claim to love so deeply?',
-      '## What Would It Look Like If Systems Favoured These Collaborations?',
-      'If more institutions, organisations, and cultural systems intentionally supported cross-border poetry collaborations, the impact could be transformative.',
-      'Poets would sharpen their craft through continuous exposure and learning. African poetry would travel more freely across borders. Artists would gain greater opportunities to sustain themselves financially through their work. Most importantly, stronger literary and creative ecosystems would emerge across the continent.',
-      'At its core, poetry collaboration is not simply about performance. It is about cultural preservation, artistic exchange, mentorship, economic possibility, and building communities that allow creativity to thrive collectively across Africa.'
-    ],
-    tags: ['Culture', 'Pan-African Poetry', 'Workshops', 'Artistic Exchange']
-  },
-  {
-    id: 'a1',
-    type: 'blog',
-    title: 'Excavating the Maternal Archive: Why We Store Stories in Jars',
-    slug: 'excavating-the-maternal-archive',
-    date: 'January 14, 2025',
-    readTime: '6 min read',
-    excerpt: 'Exploring how oral storytelling in East Africa preserves intergenerational memory through metaphorical containers and unspoken rituals.',
-    content: [
-      'In many traditional households, the jar is never just a kitchen vessel. It is a vault. It holds fermenting grains, salted lemons, honey gathered after rain, and the unwritten grievances of generations.',
-      'When I established the One-Jar Poetry paradigm, I wanted to treat every poem as a sealed jar buried beneath the surface of everyday speech. Writing poetry is not about inventing pretty metaphors; it is an excavation process.',
-      'When we unseal a poem written ten years ago, or a poem handed down through oral performance, we are breathing in the preserved atmosphere of that exact emotional moment. This is why spoken word carries such physical weight.'
-    ],
-    tags: ['Personal', 'Oral History', 'One-Jar', 'Motherhood']
   }
 ];
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Sparkles, Lock, ShieldCheck, LogOut } from 'lucide-react';
+import { Menu, X, Lock, ShieldCheck, LogOut } from 'lucide-react';
 import { getCurrentAdmin, logoutAdmin, AUTH_CHANGE_EVENT, AdminUser } from '../lib/authService';
 
 interface NavbarProps {
@@ -66,20 +66,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
       className="sticky top-0 z-40 bg-[#FFF6EC] text-[#3A1208] border-b-[3px] border-[#D81B7A] transition-all print:hidden"
       role="banner"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4 flex-wrap">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-8">
         
-        {/* Brand Logo matching sample .logo: font: 1.6rem var(--serif); color: var(--fu); */}
+        {/* Brand Logo */}
         <Link 
           id="nav-brand-logo"
           to="/"
-          className="font-serif text-[1.65rem] tracking-normal text-[#D81B7A] hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D81B7A]"
+          className="font-serif text-[1.65rem] tracking-normal text-[#D81B7A] hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D81B7A] whitespace-nowrap shrink-0"
           aria-label="Wanja Writes Home"
         >
           Wanja Writes
         </Link>
 
-        {/* Desktop Navigation matching sample nav links with bottom border indicator */}
-        <nav className="hidden lg:flex items-center space-x-6" role="navigation" aria-label="Main Navigation">
+        {/* Desktop Navigation */}
+        <nav className="hidden lg:flex items-center space-x-7" role="navigation" aria-label="Main Navigation">
           {navItems.map((item) => {
             const active = isActive(item.path);
             return (
@@ -88,7 +88,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 id={`nav-item-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                 to={item.path}
                 aria-current={active ? 'page' : undefined}
-                className={`py-1 text-sm font-medium transition-all border-b-[3px] ${
+                className={`py-1 text-sm font-medium transition-all border-b-[3px] whitespace-nowrap shrink-0 ${
                   active
                     ? 'border-[#D81B7A] text-[#D81B7A] font-semibold'
                     : 'border-transparent text-[#3A1208] hover:border-[#D81B7A] hover:text-[#D81B7A]'
@@ -110,10 +110,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
           })}
         </nav>
 
-        {/* Right Action: Pill button matching sample .btn */}
-        <div className="hidden lg:flex items-center space-x-3">
+        {/* Right Action */}
+        <div className="hidden lg:flex items-center space-x-3 shrink-0">
           {adminUser && (
-            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFD9E6] text-[#3A1208] text-xs font-semibold">
+            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFD9E6] text-[#3A1208] text-xs font-semibold whitespace-nowrap">
               <ShieldCheck className="w-3.5 h-3.5 text-[#D81B7A]" />
               <span>{adminUser.displayName}</span>
               <button
@@ -129,10 +129,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
           <button
             id="nav-book-btn"
             onClick={onOpenBooking}
-            className="btn-wanja text-sm py-2 px-5 cursor-pointer flex items-center gap-1.5"
+            className="btn-wanja text-sm py-2 px-5 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-200" />
-            <span>Say Hello</span>
+            Say Hello
           </button>
         </div>
 

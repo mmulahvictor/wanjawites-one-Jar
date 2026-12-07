@@ -14,7 +14,7 @@ import { POEMS, ARTICLES, VIDEOS, SERVICES, ACHIEVEMENTS } from '../data/mockDat
 
 const STORAGE_KEYS = {
   POEMS: 'wanja_cms_poems_v2',
-  ARTICLES: 'wanja_cms_articles_v2',
+  ARTICLES: 'wanja_cms_articles_v3',
   VIDEOS: 'wanja_cms_videos_v2',
   SERVICES: 'wanja_cms_services_v2',
   ACHIEVEMENTS: 'wanja_cms_achievements_v2',

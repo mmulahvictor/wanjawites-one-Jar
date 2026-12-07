@@ -64,9 +64,9 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
           </div>
 
           <div className="md:col-span-7 space-y-4 text-left">
-            <span className="inline-block bg-[#FFD9E6] text-[#D81B7A] font-semibold text-xs px-3.5 py-1 rounded-full">
-              Short film
-            </span>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#D81B7A]">
+              Short Film · The Four Frames
+            </p>
             <h2 className="font-serif text-4xl sm:text-6xl md:text-7xl text-[#3A1208] font-normal leading-tight">
               Job Hunt
             </h2>
@@ -164,6 +164,7 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
                       <img 
                         src={thumb} 
                         alt={video.title} 
+                        loading="lazy"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90"
                       />
                       <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
@@ -171,14 +172,14 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
                           <Play className="w-5 h-5 fill-current ml-0.5" />
                         </div>
                       </div>
-                      <span className="absolute bottom-2 right-2 text-[10px] font-bold text-white bg-black/80 px-2 py-0.5 rounded-md">
+                      <span className="absolute bottom-2 right-2 text-[10px] font-bold text-white bg-black/80 px-2 py-0.5 rounded-md tabular-nums">
                         {video.duration}
                       </span>
                     </a>
 
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#D81B7A] bg-[#FFD9E6] px-2.5 py-0.5 rounded-full inline-block mb-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#D81B7A] mb-1.5">
                       {video.event}
-                    </span>
+                    </p>
 
                     <h3 className="font-serif text-xl sm:text-2xl text-[#3A1208] font-normal leading-snug mb-2">
                       <a

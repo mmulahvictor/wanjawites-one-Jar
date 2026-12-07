@@ -80,6 +80,8 @@ export const AccessibilityToolbar: React.FC = () => {
     updateSetting('lineSpacing', order[nextIdx]);
   };
 
+  const [panelOpen, setPanelOpen] = useState(false);
+
   return (
     <>
       {/* WCAG Skip to Main Content Link */}
@@ -98,117 +100,137 @@ export const AccessibilityToolbar: React.FC = () => {
         Skip to main content (Press Enter)
       </a>
 
-      {/* Top Accessibility Bar */}
-      <div className="bg-[#3A1208] text-[#FFF6EC] text-xs py-1.5 px-4 border-b border-[#FFD9E6]/20 flex flex-wrap items-center justify-between gap-2 shadow-inner print:hidden">
-        
-        {/* Left Badges */}
-        <div className="flex items-center gap-3">
-          <span className="flex items-center gap-1.5 font-bold text-[#FFD9E6]">
-            <ShieldCheck className="w-4 h-4 text-[#D81B7A]" />
-            <span className="hidden sm:inline">WCAG 2.1 AA Compliant</span>
-            <span className="sm:hidden">WCAG 2.1 AA</span>
-          </span>
+      {/* Discreet Floating Accessibility Drawer (keeps top viewport crisp and within mobile sticky limits) */}
+      <div className="fixed bottom-4 left-4 z-40 print:hidden">
+        {panelOpen && (
+          <div 
+            className="mb-2.5 w-72 rounded-2xl bg-[#3A1208] text-[#FFF6EC] p-4 shadow-2xl border border-[#FFD9E6]/25 space-y-3 animate-fadeIn"
+            role="region"
+            aria-label="Reading & Accessibility Settings"
+          >
+            <div className="flex items-center justify-between border-b border-[#FFD9E6]/15 pb-2">
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-[#FFD9E6]">
+                <ShieldCheck className="w-4 h-4 text-[#D81B7A]" />
+                <span>Reading Preferences</span>
+              </span>
+              <button
+                onClick={() => setPanelOpen(false)}
+                className="text-xs text-[#FFF6EC]/70 hover:text-white px-2 py-0.5 cursor-pointer"
+                aria-label="Close accessibility menu"
+              >
+                Close
+              </button>
+            </div>
 
-          {adminUser && (
-            <>
-              <span className="text-[#FFF6EC]/30">|</span>
+            {adminUser && (
               <Link
                 to="/admin"
-                className="text-[#FFD9E6] hover:text-white font-bold bg-[#D81B7A]/30 px-2 py-0.5 rounded-full border border-[#D81B7A]/50 flex items-center gap-1 text-[11px]"
+                onClick={() => setPanelOpen(false)}
+                className="w-full text-[#FFD9E6] hover:text-white font-semibold bg-[#D81B7A]/25 px-3 py-1.5 rounded-lg border border-[#D81B7A]/40 flex items-center gap-1.5 text-xs"
               >
-                <Layers className="w-3 h-3 text-[#FFD9E6]" />
+                <Layers className="w-3.5 h-3.5 text-[#FFD9E6]" />
                 <span>Admin Studio ({adminUser.displayName})</span>
               </Link>
-            </>
-          )}
-        </div>
+            )}
 
-        {/* Right Accessibility Controls */}
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          
-          {/* Font Size Adjusters */}
-          <div className="flex items-center bg-[#2B0C04] rounded-full px-2 py-0.5 border border-[#FFD9E6]/20">
-            <span className="text-[10px] text-[#FFF6EC]/70 mr-1 font-semibold hidden xs:inline">Font:</span>
-            <button
-              onClick={() => updateSetting('fontSize', 'normal')}
-              aria-pressed={settings.fontSize === 'normal'}
-              className={`px-1.5 py-0.5 text-[11px] font-bold rounded-full cursor-pointer ${
-                settings.fontSize === 'normal' ? 'bg-[#D81B7A] text-white' : 'text-[#FFF6EC]/70 hover:text-white'
-              }`}
-              title="Standard Font Size (100%)"
-            >
-              A
-            </button>
-            <button
-              onClick={() => updateSetting('fontSize', 'large')}
-              aria-pressed={settings.fontSize === 'large'}
-              className={`px-1.5 py-0.5 text-[11px] font-bold rounded-full cursor-pointer ${
-                settings.fontSize === 'large' ? 'bg-[#D81B7A] text-white' : 'text-[#FFF6EC]/70 hover:text-white'
-              }`}
-              title="Large Font Size (115%)"
-            >
-              A+
-            </button>
-            <button
-              onClick={() => updateSetting('fontSize', 'xlarge')}
-              aria-pressed={settings.fontSize === 'xlarge'}
-              className={`px-1.5 py-0.5 text-[11px] font-bold rounded-full cursor-pointer ${
-                settings.fontSize === 'xlarge' ? 'bg-[#D81B7A] text-white' : 'text-[#FFF6EC]/70 hover:text-white'
-              }`}
-              title="Extra Large Font Size (130%)"
-            >
-              A++
-            </button>
+            {/* Font Size */}
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs text-[#FFF6EC]/80">Text size</span>
+              <div className="flex items-center gap-1 bg-[#2B0C04] rounded-lg p-1 border border-[#FFD9E6]/15">
+                <button
+                  onClick={() => updateSetting('fontSize', 'normal')}
+                  aria-pressed={settings.fontSize === 'normal'}
+                  className={`px-2 py-1 text-xs font-semibold rounded-md cursor-pointer ${
+                    settings.fontSize === 'normal' ? 'bg-[#D81B7A] text-white' : 'text-[#FFF6EC]/70 hover:text-white'
+                  }`}
+                >
+                  A
+                </button>
+                <button
+                  onClick={() => updateSetting('fontSize', 'large')}
+                  aria-pressed={settings.fontSize === 'large'}
+                  className={`px-2 py-1 text-xs font-semibold rounded-md cursor-pointer ${
+                    settings.fontSize === 'large' ? 'bg-[#D81B7A] text-white' : 'text-[#FFF6EC]/70 hover:text-white'
+                  }`}
+                >
+                  A+
+                </button>
+                <button
+                  onClick={() => updateSetting('fontSize', 'xlarge')}
+                  aria-pressed={settings.fontSize === 'xlarge'}
+                  className={`px-2 py-1 text-xs font-semibold rounded-md cursor-pointer ${
+                    settings.fontSize === 'xlarge' ? 'bg-[#D81B7A] text-white' : 'text-[#FFF6EC]/70 hover:text-white'
+                  }`}
+                >
+                  A++
+                </button>
+              </div>
+            </div>
+
+            {/* Spacing, Motion & Contrast */}
+            <div className="grid grid-cols-1 gap-2">
+              <button
+                onClick={cycleLineSpacing}
+                className={`w-full px-3 py-2 rounded-lg text-xs font-medium transition-colors flex items-center justify-between border cursor-pointer ${
+                  settings.lineSpacing !== 'normal'
+                    ? 'bg-[#D81B7A] text-white border-[#D81B7A]'
+                    : 'bg-[#2B0C04] text-[#FFF6EC] border-[#FFD9E6]/20 hover:border-[#D81B7A]'
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <AlignJustify className="w-3.5 h-3.5" />
+                  <span>Line Spacing</span>
+                </span>
+                <span className="tabular-nums opacity-85">
+                  {settings.lineSpacing === 'normal' ? '1.6×' : settings.lineSpacing === 'relaxed' ? '1.8×' : '2.1×'}
+                </span>
+              </button>
+
+              <button
+                onClick={() => updateSetting('reducedMotion', !settings.reducedMotion)}
+                aria-pressed={settings.reducedMotion}
+                className={`w-full px-3 py-2 rounded-lg text-xs font-medium transition-colors flex items-center justify-between border cursor-pointer ${
+                  settings.reducedMotion
+                    ? 'bg-[#D81B7A] text-white border-[#D81B7A]'
+                    : 'bg-[#2B0C04] text-[#FFF6EC] border-[#FFD9E6]/20 hover:border-[#D81B7A]'
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <ZapOff className="w-3.5 h-3.5" />
+                  <span>Reduced Motion</span>
+                </span>
+                <span>{settings.reducedMotion ? 'On' : 'Off'}</span>
+              </button>
+
+              <button
+                onClick={() => updateSetting('highContrast', !settings.highContrast)}
+                aria-pressed={settings.highContrast}
+                className={`w-full px-3 py-2 rounded-lg text-xs font-medium transition-colors flex items-center justify-between border cursor-pointer ${
+                  settings.highContrast
+                    ? 'bg-[#D81B7A] text-white border-[#D81B7A]'
+                    : 'bg-[#2B0C04] text-[#FFF6EC] border-[#FFD9E6]/20 hover:border-[#D81B7A]'
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>High Contrast</span>
+                </span>
+                <span>{settings.highContrast ? 'On' : 'Off'}</span>
+              </button>
+            </div>
           </div>
+        )}
 
-          {/* Line Spacing Cycler */}
-          <button
-            onClick={cycleLineSpacing}
-            aria-label={`Line spacing: ${settings.lineSpacing}`}
-            className={`px-2.5 py-1 rounded-full font-bold text-[11px] transition-colors flex items-center gap-1 border cursor-pointer ${
-              settings.lineSpacing !== 'normal'
-                ? 'bg-[#D81B7A] text-white border-[#D81B7A]'
-                : 'bg-[#2B0C04] text-[#FFF6EC] border-[#FFD9E6]/20 hover:bg-[#3A1208]'
-            }`}
-            title="Cycle Line Spacing"
-          >
-            <AlignJustify className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">
-              Spacing: {settings.lineSpacing === 'normal' ? '1.6x' : settings.lineSpacing === 'relaxed' ? '1.8x' : '2.1x'}
-            </span>
-          </button>
-
-          {/* Reduced Motion Toggle */}
-          <button
-            onClick={() => updateSetting('reducedMotion', !settings.reducedMotion)}
-            aria-pressed={settings.reducedMotion}
-            className={`px-2.5 py-1 rounded-full font-bold text-[11px] transition-colors flex items-center gap-1 border cursor-pointer ${
-              settings.reducedMotion
-                ? 'bg-[#D81B7A] text-white border-[#D81B7A]'
-                : 'bg-[#2B0C04] text-[#FFF6EC] border-[#FFD9E6]/20 hover:bg-[#3A1208]'
-            }`}
-            title="Toggle Reduced Motion"
-          >
-            <ZapOff className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">{settings.reducedMotion ? 'Motion OFF' : 'Motion'}</span>
-          </button>
-
-          {/* High Contrast Toggle */}
-          <button
-            onClick={() => updateSetting('highContrast', !settings.highContrast)}
-            aria-pressed={settings.highContrast}
-            className={`px-2.5 py-1 rounded-full font-bold text-[11px] transition-colors flex items-center gap-1 border cursor-pointer ${
-              settings.highContrast
-                ? 'bg-[#D81B7A] text-white border-[#D81B7A]'
-                : 'bg-[#2B0C04] text-[#FFF6EC] border-[#FFD9E6]/20 hover:bg-[#3A1208]'
-            }`}
-            title="Toggle High Contrast Mode"
-          >
-            <Eye className="w-3.5 h-3.5" />
-            <span>{settings.highContrast ? 'Contrast ON' : 'Contrast'}</span>
-          </button>
-
-        </div>
+        <button
+          type="button"
+          onClick={() => setPanelOpen(!panelOpen)}
+          aria-expanded={panelOpen}
+          aria-label="Accessibility and reading preferences"
+          title="Reading & accessibility options"
+          className="w-10 h-10 rounded-full bg-[#3A1208]/90 hover:bg-[#D81B7A] text-[#FFF6EC] border border-[#FFD9E6]/30 shadow-lg flex items-center justify-center transition-colors cursor-pointer backdrop-blur-xs"
+        >
+          <Eye className="w-4 h-4" />
+        </button>
       </div>
     </>
   );

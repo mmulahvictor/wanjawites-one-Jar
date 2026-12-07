@@ -109,28 +109,24 @@ export const WritingSection: React.FC<WritingSectionProps> = ({
                 </button>
               </div>
 
-              {/* Category pill */}
+              {/* Editorial Category Kicker & Header */}
               <div>
-                <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold text-white ${
+                <p className={`text-xs font-semibold uppercase tracking-[0.14em] ${
                   selectedArticle.tags.includes('Culture') || selectedArticle.type === 'review'
-                    ? 'bg-[#3A1208]'
-                    : 'bg-[#D81B7A]'
+                    ? 'text-[#3A1208]'
+                    : 'text-[#D81B7A]'
                 }`}>
                   {selectedArticle.tags.includes('Culture') || selectedArticle.type === 'review' ? 'Culture' : 'Personal'}
-                </span>
+                  {selectedArticle.date ? ` · ${selectedArticle.date}` : ''}
+                  {selectedArticle.readTime ? ` · ${selectedArticle.readTime}` : ''}
+                </p>
                 
-                <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#3A1208] font-normal mt-4 leading-tight">
+                <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#3A1208] font-normal mt-3 leading-tight">
                   {selectedArticle.title}
                 </h1>
-
-                {selectedArticle.date && (
-                  <p className="text-xs text-[#3A1208]/60 mt-2 font-medium">
-                    Published {selectedArticle.date} · {selectedArticle.readTime}
-                  </p>
-                )}
               </div>
 
-              {/* Render content blocks with support for ## subheads and > blockquotes */}
+              {/* Render content blocks with support for ## subheads, > blockquotes, and inline links */}
               <div className="space-y-6 text-[#3A1208]/90 font-sans text-base sm:text-lg leading-[1.85]">
                 {selectedArticle.content.map((block, idx) => {
                   if (block.startsWith('## ')) {
@@ -142,14 +138,36 @@ export const WritingSection: React.FC<WritingSectionProps> = ({
                   }
                   if (block.startsWith('> ')) {
                     return (
-                      <blockquote key={idx} className="border-l-4 border-[#D81B7A] pl-5 italic font-serif text-xl sm:text-2xl text-[#3A1208] my-6 py-1">
+                      <blockquote key={idx} className="border-y border-[#D81B7A]/25 py-4 my-6 italic font-poem text-xl sm:text-2xl text-[#3A1208] whitespace-pre-line leading-relaxed">
                         {block.slice(2)}
                       </blockquote>
                     );
                   }
+                  const parts = block.split(/(\[[^\]]+\]\([^)]+\))/g);
                   return (
                     <p key={idx} className="leading-relaxed">
-                      {block}
+                      {parts.map((part, partIdx) => {
+                        const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+                        if (match) {
+                          const [, label, href] = match;
+                          if (href.startsWith('/')) {
+                            return (
+                              <button
+                                key={partIdx}
+                                type="button"
+                                onClick={() => {
+                                  navigate(href);
+                                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                                }}
+                                className="text-[#D81B7A] font-semibold underline underline-offset-2 hover:text-[#3A1208] cursor-pointer transition-colors"
+                              >
+                                {label}
+                              </button>
+                            );
+                          }
+                        }
+                        return <React.Fragment key={partIdx}>{part}</React.Fragment>;
+                      })}
                     </p>
                   );
                 })}
@@ -190,65 +208,67 @@ export const WritingSection: React.FC<WritingSectionProps> = ({
             /* ARTICLES DIRECTORY VIEW */
             <div className="space-y-8">
               
-              {/* Filter Tabs matching sample .tabs */}
-              <div className="flex gap-3 flex-wrap">
-                {(['All', 'Personal', 'Culture'] as const).map((tab) => (
-                  <button
-                    key={tab}
-                    onClick={() => setActiveFilter(tab)}
-                    className={`px-5 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${
-                      activeFilter === tab
-                        ? 'bg-[#D81B7A] text-white'
-                        : 'bg-transparent text-[#3A1208] border-2 border-[#D81B7A] hover:bg-[#D81B7A]/10'
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                ))}
-              </div>
+              {/* Filter Tabs (shown only when multiple categories exist) */}
+              {articleList.some((a) => a.tags.includes('Culture') || a.type === 'review') &&
+                articleList.some((a) => !a.tags.includes('Culture') && a.type !== 'review') && (
+                <div className="flex gap-3 flex-wrap">
+                  {(['All', 'Personal', 'Culture'] as const).map((tab) => (
+                    <button
+                      key={tab}
+                      onClick={() => setActiveFilter(tab)}
+                      className={`px-5 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${
+                        activeFilter === tab
+                          ? 'bg-[#D81B7A] text-white'
+                          : 'bg-transparent text-[#3A1208] border-2 border-[#D81B7A] hover:bg-[#D81B7A]/10'
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  ))}
+                </div>
+              )}
 
-              {/* Cards Grid matching sample .cards with .cv gradient headers */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Clean Editorial Cards Grid */}
+              <div className={`grid grid-cols-1 md:grid-cols-2 gap-6 ${filteredArticles.length >= 3 ? 'lg:grid-cols-3' : ''}`}>
                 {filteredArticles.map((article) => {
                   const isCulture = article.tags.includes('Culture') || article.type === 'review';
 
                   return (
                     <article 
                       key={article.id}
-                      className="bg-white rounded-2xl p-6 border border-[#FFD9E6] shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow group"
+                      className="bg-white rounded-2xl p-6 sm:p-7 border border-[#FFD9E6] flex flex-col justify-between hover:border-[#D81B7A] transition-colors group"
                     >
                       <div>
-                        {/* Gradient Cover Header matching sample .cv */}
-                        <div 
-                          className={`h-36 rounded-xl mb-4 transition-transform group-hover:scale-[1.02] ${
-                            isCulture
-                              ? 'bg-gradient-to-br from-[#3A1208] to-[#FFD9E6]'
-                              : 'bg-gradient-to-br from-[#D81B7A] to-[#FFD9E6]'
-                          }`}
+                        <div
+                          className={`h-0.5 w-10 mb-4 ${isCulture ? 'bg-[#3A1208]' : 'bg-[#D81B7A]'}`}
+                          aria-hidden="true"
                         />
 
-                        {/* Pill badge matching sample .pill */}
-                        <span className={`inline-block px-3 py-0.5 rounded-full text-xs font-semibold text-white mb-2 ${
-                          isCulture ? 'bg-[#3A1208]' : 'bg-[#D81B7A]'
+                        <p className={`text-[11px] font-semibold uppercase tracking-[0.12em] mb-2 tabular-nums ${
+                          isCulture ? 'text-[#3A1208]/75' : 'text-[#D81B7A]'
                         }`}>
                           {isCulture ? 'Culture' : 'Personal'}
-                        </span>
+                          {article.date ? ` · ${article.date}` : ''}
+                          {article.readTime ? ` · ${article.readTime}` : ''}
+                        </p>
 
-                        <h3 className="font-serif text-2xl text-[#3A1208] font-normal group-hover:text-[#D81B7A] transition-colors leading-snug mb-2">
+                        <h3 className="font-serif text-2xl sm:text-[26px] text-[#3A1208] font-normal group-hover:text-[#D81B7A] transition-colors leading-snug mb-3">
                           {article.title}
                         </h3>
 
-                        <p className="text-xs sm:text-sm text-[#3A1208]/80 line-clamp-3 leading-relaxed mb-4">
+                        <p className="text-xs sm:text-sm text-[#3A1208]/80 line-clamp-3 leading-relaxed mb-5">
                           {article.excerpt}
                         </p>
                       </div>
 
-                      <button
-                        onClick={() => handleOpen(article)}
-                        className="btn-wanja-alt text-xs py-1.5 px-4 self-start cursor-pointer"
-                      >
-                        Read more
-                      </button>
+                      <div className="pt-3 border-t border-[#FFD9E6]">
+                        <button
+                          onClick={() => handleOpen(article)}
+                          className="btn-wanja-alt text-xs py-1.5 px-4 cursor-pointer"
+                        >
+                          Read essay
+                        </button>
+                      </div>
                     </article>
                   );
                 })}

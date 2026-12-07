@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Sparkles, CheckCircle } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 import { WANJA_PROFILE } from '../data/mockData';
 import { saveInquiry } from '../lib/cmsStore';
 
@@ -104,7 +104,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Your name"
-                    className="w-full px-4 py-3 rounded-xl border-2 border-[#3A1208] bg-white text-[#24100A] text-sm focus:outline-none focus:ring-2 focus:ring-[#D81B7A]"
+                    className="w-full px-4 py-3 rounded-xl border border-[#3A1208]/35 bg-white text-[#24100A] text-sm focus:outline-none focus:border-[#D81B7A] focus:ring-2 focus:ring-[#D81B7A]/20"
                   />
                 </div>
 
@@ -119,7 +119,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="your.email@example.com"
-                    className="w-full px-4 py-3 rounded-xl border-2 border-[#3A1208] bg-white text-[#24100A] text-sm focus:outline-none focus:ring-2 focus:ring-[#D81B7A]"
+                    className="w-full px-4 py-3 rounded-xl border border-[#3A1208]/35 bg-white text-[#24100A] text-sm focus:outline-none focus:border-[#D81B7A] focus:ring-2 focus:ring-[#D81B7A]/20"
                   />
                 </div>
 
@@ -131,7 +131,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
                     id="subject"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border-2 border-[#3A1208] bg-white text-[#24100A] text-sm focus:outline-none focus:ring-2 focus:ring-[#D81B7A]"
+                    className="w-full px-4 py-3 rounded-xl border border-[#3A1208]/35 bg-white text-[#24100A] text-sm focus:outline-none focus:border-[#D81B7A] focus:ring-2 focus:ring-[#D81B7A]/20"
                   >
                     <option value="Booking">Booking</option>
                     <option value="Collaboration">Collaboration</option>
@@ -151,7 +151,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Write your note here..."
-                    className="w-full px-4 py-3 rounded-xl border-2 border-[#3A1208] bg-white text-[#24100A] text-sm focus:outline-none focus:ring-2 focus:ring-[#D81B7A]"
+                    className="w-full px-4 py-3 rounded-xl border border-[#3A1208]/35 bg-white text-[#24100A] text-sm focus:outline-none focus:border-[#D81B7A] focus:ring-2 focus:ring-[#D81B7A]/20"
                   />
                 </div>
 
@@ -182,9 +182,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
             </div>
 
             <div className="p-6 sm:p-8 rounded-2xl bg-[#3A1208] text-[#FFF6EC] space-y-4">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#D81B7A] bg-[#FFD9E6] px-2.5 py-0.5 rounded-full inline-block">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FFD9E6]">
                 Festivals & Screenings
-              </span>
+              </p>
               <h3 className="font-serif text-2xl text-[#FFF6EC] font-normal">
                 Full Production Booking
               </h3>
@@ -193,9 +193,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenBooking })
               </p>
               <button
                 onClick={onOpenBooking}
-                className="btn-wanja text-xs py-2 px-5 inline-flex items-center gap-1.5 cursor-pointer"
+                className="btn-wanja text-xs py-2 px-5 inline-flex items-center cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-200" />
                 <span>Launch Booking Form</span>
               </button>
             </div>

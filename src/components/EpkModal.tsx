@@ -136,8 +136,8 @@ export const EpkModal: React.FC<EpkModalProps> = ({ isOpen, onClose }) => {
         <div className="bg-[#FFF6EC] px-5 py-3 border-t border-[#D81B7A]/20 flex flex-wrap items-center justify-between gap-3 text-xs text-[#3A1208]/80">
           <p>
             For festival curation, literary slams, keynote recitals, and media inquiries:{' '}
-            <a href="mailto:wanjawrites@gmail.com" className="font-semibold text-[#D81B7A] hover:underline">
-              wanjawrites@gmail.com
+            <a href="mailto:wanjawrites05@gmail.com" className="font-semibold text-[#D81B7A] hover:underline">
+              wanjawrites05@gmail.com
             </a>
           </p>
           <div className="flex items-center gap-3">

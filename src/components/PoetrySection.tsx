@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Poem, VideoItem } from '../types';
-import { GALLERY } from '../data/mockData';
-import { ChevronLeft, ChevronRight, X, ExternalLink, Download, Youtube, Eye } from 'lucide-react';
+import { GALLERY, WANJA_PROFILE } from '../data/mockData';
+import { ChevronLeft, ChevronRight, X, ExternalLink, Download, Youtube, Eye, MessageCircle } from 'lucide-react';
 import { EpkModal, EPK_FILE_PATH, EPK_FILE_NAME } from './EpkModal';
 
 interface PoetrySectionProps {
@@ -41,8 +41,32 @@ export const PoetrySection: React.FC<PoetrySectionProps> = ({
   };
 
   const prevLightbox = () => {
-    setLightboxIndex((prev) => (prev + GALLERY.length - 1) % GALLERY.length);
+    setLightboxIndex((prev) => (prev - 1 + GALLERY.length) % GALLERY.length);
   };
+
+  // Keyboard navigation & body scroll lock for gallery lightbox
+  useEffect(() => {
+    if (!lightboxOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxOpen(false);
+      } else if (e.key === 'ArrowRight') {
+        setLightboxIndex((prev) => (prev + 1) % GALLERY.length);
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxIndex((prev) => (prev - 1 + GALLERY.length) % GALLERY.length);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [lightboxOpen]);
 
   return (
     <div className="w-full">
@@ -114,12 +138,13 @@ export const PoetrySection: React.FC<PoetrySectionProps> = ({
                 <span>Watch on YouTube</span>
               </a>
               <a
-                href="https://open.spotify.com/"
+                href={WANJA_PROFILE.whatsappChannel}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-wanja-alt cursor-pointer inline-flex items-center gap-2"
               >
-                <span>Listen on Spotify</span>
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp Channel</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
               <button
@@ -141,19 +166,20 @@ export const PoetrySection: React.FC<PoetrySectionProps> = ({
             Recent Milestones
           </h2>
 
-          {/* Featured Card matching sample .feat */}
+          {/* Featured Card */}
           <div className="bg-white text-[#3A1208] rounded-3xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center shadow-lg">
             <div className="md:col-span-5">
               <img 
                 src="/images/milestone-are-you-home.jpg" 
                 alt="Wanja performing at the Are You Home? show, in a red outfit at the microphone" 
+                loading="lazy"
                 className="w-full aspect-[4/5] object-cover rounded-2xl shadow-sm"
               />
             </div>
             <div className="md:col-span-7 space-y-4">
-              <span className="inline-block bg-[#FFD9E6] text-[#D81B7A] font-semibold text-xs px-3.5 py-1 rounded-full">
-                Completed show
-              </span>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#D81B7A]">
+                Completed Show
+              </p>
               <h3 className="font-serif text-3xl sm:text-5xl text-[#3A1208] font-normal leading-tight">
                 Are You Home?
               </h3>
@@ -167,20 +193,20 @@ export const PoetrySection: React.FC<PoetrySectionProps> = ({
               {/* Stats block */}
               <div className="flex flex-wrap gap-8 py-2">
                 <div>
-                  <span className="block font-serif text-4xl sm:text-5xl text-[#D81B7A] font-normal leading-none">50</span>
+                  <span className="block font-serif text-4xl sm:text-5xl text-[#D81B7A] font-normal leading-none tabular-nums">50</span>
                   <span className="text-xs text-[#3A1208]/75">audience members</span>
                 </div>
                 <div>
-                  <span className="block font-serif text-4xl sm:text-5xl text-[#D81B7A] font-normal leading-none">15</span>
+                  <span className="block font-serif text-4xl sm:text-5xl text-[#D81B7A] font-normal leading-none tabular-nums">15</span>
                   <span className="text-xs text-[#3A1208]/75">poems performed</span>
                 </div>
                 <div>
-                  <span className="block font-serif text-4xl sm:text-5xl text-[#D81B7A] font-normal leading-none">2</span>
+                  <span className="block font-serif text-4xl sm:text-5xl text-[#D81B7A] font-normal leading-none tabular-nums">2</span>
                   <span className="text-xs text-[#3A1208]/75">collaborators</span>
                 </div>
               </div>
 
-              <blockquote className="border-l-4 border-[#D81B7A] pl-4 italic font-serif text-base sm:text-lg text-[#3A1208] my-3">
+              <blockquote className="border-y border-[#FFD9E6] py-3 my-3 italic font-serif text-base sm:text-lg text-[#3A1208]">
                 “I loved everything about the show, from the venue, the setup, the sound, the performances, the poems👌🏾”
               </blockquote>
 
@@ -198,9 +224,10 @@ export const PoetrySection: React.FC<PoetrySectionProps> = ({
             </div>
           </div>
 
-          {/* Timeline list matching sample .tl */}
-          <ul className="border-l-4 border-[#D81B7A] pl-6 space-y-6 max-w-2xl text-left list-none mt-8">
-            <li className="space-y-1">
+          {/* Timeline list */}
+          <ul className="border-l border-[#D81B7A]/40 pl-6 space-y-6 max-w-2xl text-left list-none mt-8">
+            <li className="relative space-y-1">
+              <span className="absolute -left-[29px] top-2.5 w-2.5 h-2.5 rounded-full bg-[#D81B7A]" aria-hidden="true" />
               <span className="font-serif text-xl sm:text-2xl text-[#FFF6EC] font-normal block">
                 2026 PYSK Featured Poet
               </span>
@@ -208,7 +235,8 @@ export const PoetrySection: React.FC<PoetrySectionProps> = ({
                 Featured at the Poets You Should Know Katiba Edition 2026.
               </p>
             </li>
-            <li className="space-y-1">
+            <li className="relative space-y-1">
+              <span className="absolute -left-[29px] top-2.5 w-2.5 h-2.5 rounded-full bg-[#D81B7A]" aria-hidden="true" />
               <span className="font-serif text-xl sm:text-2xl text-[#FFF6EC] font-normal block">
                 2026 Kitale Film Week Featured Poet
               </span>
@@ -251,8 +279,8 @@ export const PoetrySection: React.FC<PoetrySectionProps> = ({
                     className="cursor-pointer group select-none"
                   >
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#D81B7A] bg-[#FFD9E6] px-2.5 py-0.5 rounded-full">
-                        {poem.year}
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#D81B7A] tabular-nums">
+                        {poem.year} · {poem.readTimeMinutes} min read
                       </span>
                       <span className="text-xs text-[#3A1208]/60 font-semibold group-hover:text-[#D81B7A]">
                         {isOpen ? 'Close [-]' : 'Read [+]'}
@@ -270,16 +298,16 @@ export const PoetrySection: React.FC<PoetrySectionProps> = ({
                     )}
 
                     {!isOpen && (
-                      <p className="text-xs text-[#3A1208]/75 line-clamp-3 mt-2 leading-relaxed">
+                      <p className="font-poem italic text-sm text-[#3A1208]/75 line-clamp-3 mt-2 leading-relaxed">
                         {poem.excerpt}
                       </p>
                     )}
                   </div>
 
-                  {/* Expandable Stanzas matching sample .poem */}
+                  {/* Expandable Stanzas */}
                   {isOpen && (
                     <div className="mt-4 pt-4 border-t border-[#FFD9E6] animate-fadeIn space-y-4">
-                      <div className="font-poem text-base sm:text-lg text-[#3A1208] leading-relaxed whitespace-pre-line bg-[#FFF6EC]/50 p-4 rounded-xl">
+                      <div className="font-poem text-base sm:text-lg text-[#3A1208] leading-relaxed whitespace-pre-line py-1">
                         {poem.stanzas.join('\n\n')}
                       </div>
 
@@ -339,9 +367,12 @@ export const PoetrySection: React.FC<PoetrySectionProps> = ({
         </div>
       </section>
 
-      {/* 6. Lightbox Modal Dialog matching sample dialog#lb */}
+      {/* 6. Lightbox Modal Dialog */}
       {lightboxOpen && (
         <div 
+          role="dialog"
+          aria-modal="true"
+          aria-label={GALLERY[lightboxIndex].title}
           className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
           onClick={() => setLightboxOpen(false)}
         >
@@ -352,7 +383,7 @@ export const PoetrySection: React.FC<PoetrySectionProps> = ({
             {/* Close Icon */}
             <button
               onClick={() => setLightboxOpen(false)}
-              className="absolute top-4 right-4 text-white/70 hover:text-white p-1 rounded-full cursor-pointer"
+              className="absolute top-4 right-4 text-white/75 hover:text-white p-1.5 rounded-full cursor-pointer transition-colors"
               aria-label="Close Lightbox"
             >
               <X className="w-6 h-6" />
@@ -368,28 +399,33 @@ export const PoetrySection: React.FC<PoetrySectionProps> = ({
             </div>
 
             {/* Caption */}
-            <div>
-              <h4 className="font-serif text-xl sm:text-2xl text-[#FFF6EC] font-normal">
-                {GALLERY[lightboxIndex].title}
-              </h4>
-              <p className="text-xs sm:text-sm text-[#FFF6EC]/80 mt-1">
-                {GALLERY[lightboxIndex].caption}
-              </p>
+            <div className="flex items-baseline justify-between gap-4">
+              <div>
+                <h4 className="font-serif text-xl sm:text-2xl text-[#FFF6EC] font-normal">
+                  {GALLERY[lightboxIndex].title}
+                </h4>
+                <p className="text-xs sm:text-sm text-[#FFF6EC]/80 mt-1">
+                  {GALLERY[lightboxIndex].caption}
+                </p>
+              </div>
+              <span className="text-xs text-[#FFF6EC]/60 font-medium tabular-nums shrink-0">
+                {lightboxIndex + 1} / {GALLERY.length}
+              </span>
             </div>
 
-            {/* Navigation Buttons matching sample */}
-            <div className="flex items-center justify-between pt-2 border-t border-[#FFF6EC]/15">
+            {/* Navigation Buttons */}
+            <div className="flex items-center justify-between pt-3 border-t border-[#FFF6EC]/15">
               <div className="flex gap-2">
                 <button
                   onClick={prevLightbox}
-                  className="btn-wanja-alt text-xs py-1.5 px-4 bg-transparent text-[#FFF6EC] border border-[#FFF6EC]/30 hover:bg-[#D81B7A] cursor-pointer inline-flex items-center gap-1"
+                  className="btn-wanja-alt text-xs py-1.5 px-4 bg-transparent text-[#FFF6EC] border-[#FFF6EC]/35 hover:bg-[#D81B7A] hover:border-[#D81B7A] hover:text-white cursor-pointer inline-flex items-center gap-1"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Previous</span>
                 </button>
                 <button
                   onClick={nextLightbox}
-                  className="btn-wanja-alt text-xs py-1.5 px-4 bg-transparent text-[#FFF6EC] border border-[#FFF6EC]/30 hover:bg-[#D81B7A] cursor-pointer inline-flex items-center gap-1"
+                  className="btn-wanja-alt text-xs py-1.5 px-4 bg-transparent text-[#FFF6EC] border-[#FFF6EC]/35 hover:bg-[#D81B7A] hover:border-[#D81B7A] hover:text-white cursor-pointer inline-flex items-center gap-1"
                 >
                   <span>Next</span>
                   <ChevronRight className="w-4 h-4" />
